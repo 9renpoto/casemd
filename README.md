@@ -187,6 +187,17 @@ casemd serve
 Set `CASEMD_WEB_ADDR` or pass an address as the second argument to change the bind address.
 The web UI exposes `GET /healthz` and `POST /api/preview` in addition to the browser interface.
 
+Generate a diff-based GitHub PR checklist comment:
+
+```sh
+casemd pr-comment \
+  --base-dir /tmp/base \
+  --input scenarios/web-ui.md \
+  --json
+```
+
+See the [PR comment reference](docs/reference/pr-comment.md) for `--existing-comment`, `--key`, `--output`, and the JSON output schema.
+
 <details>
 <summary>日本語</summary>
 
@@ -238,6 +249,17 @@ casemd serve
 
 バインドアドレスを変更するには `CASEMD_WEB_ADDR` を設定するか、第 2 引数にアドレスを指定します。
 ブラウザー画面に加えて、`GET /healthz` と `POST /api/preview` を提供します。
+
+差分ベースの GitHub PR チェックリストコメントを生成します。
+
+```sh
+casemd pr-comment \
+  --base-dir /tmp/base \
+  --input scenarios/web-ui.md \
+  --json
+```
+
+`--existing-comment`、`--key`、`--output`、JSON 出力スキーマの詳細は [PR コメントリファレンス](docs/reference/pr-comment.md) を参照してください。
 
 </details>
 
