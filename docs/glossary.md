@@ -6,7 +6,8 @@ The authoritative representation of a test definition. In casemd, this is the Ma
 
 ## Derived artifact
 
-An output generated from the source of truth. CSV, XLSX, and Google Sheets are derived artifacts and are not synchronized back to Markdown.
+An output generated from the source of truth.
+CSV, XLSX, Google Sheets, and PR checklist comments are derived artifacts and are not synchronized back to Markdown.
 
 ## Checkpoint
 
@@ -20,6 +21,14 @@ Information captured while performing a checkpoint: result, test date, tester, a
 
 Inline notation in a scenario definition that conveys presentation meaning, such as marking text as code.
 
+## PR checklist comment
+
+A derived Markdown comment posted on a pull request to record manual verification progress as interactive task-list checkboxes.
+
+## Case fingerprint
+
+A deterministic content identifier for a test case used to detect changes and preserve existing checkbox states across comment updates.
+
 <details>
 <summary>日本語</summary>
 
@@ -31,7 +40,8 @@ Inline notation in a scenario definition that conveys presentation meaning, such
 
 ## 派生成果物 / Derived artifact
 
-正本から生成される出力です。CSV、XLSX、Google Sheetsは派生成果物であり、Markdownへ逆同期しません。
+正本から生成される出力です。
+CSV、XLSX、Google Sheets、PR チェックリストコメントは派生成果物であり、Markdown へ逆同期しません。
 
 ## チェックポイント / Checkpoint
 
@@ -44,5 +54,13 @@ Inline notation in a scenario definition that conveys presentation meaning, such
 ## Rich Markdown
 
 コードとしての強調など、表示上の意味を伝えるシナリオ定義内のインライン記法です。
+
+## PR チェックリストコメント / PR checklist comment
+
+手動確認の進捗を対話的なタスクリストのチェックボックスとして記録するため、プルリクエストへ投稿する派生 Markdown コメントです。
+
+## ケースフィンガープリント / Case fingerprint
+
+テストケースの変更を検出し、コメント更新時に既存のチェック状態を維持するために使う決定論的な内容識別子です。
 
 </details>
