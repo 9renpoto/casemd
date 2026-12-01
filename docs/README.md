@@ -8,6 +8,7 @@ This directory contains the project's durable design decisions and shared termin
 - [`glossary.md`](glossary.md) defines terms used across the product and its documentation.
 - [`guides/`](guides/) contains task-focused documentation for people using casemd.
 - [`reference/input-format.md`](reference/input-format.md) describes the accepted Markdown notation and text handling.
+- [`reference/pr-comment.md`](reference/pr-comment.md) describes diff-based PR checklist comment generation and its JSON output contract.
 - The repository README is the project entry point and links here for detailed documentation.
 - This directory is the source for the published documentation site.
 
@@ -30,6 +31,7 @@ When a decision changes, update the ADR status and add a new ADR for a material 
 - [`glossary.md`](glossary.md) にプロダクトと文書で使う用語を定義します。
 - [`guides/`](guides/) に casemd を使う人向けのタスク中心の文書を置きます。
 - [`reference/input-format.md`](reference/input-format.md) に Markdown の記法と文字列の扱いを記載します。
+- [`reference/pr-comment.md`](reference/pr-comment.md) に差分ベースの PR チェックリストコメント生成と JSON 出力契約を記載します。
 - リポジトリの README はプロジェクトの入口とし、詳細な文書はこのディレクトリへリンクします。
 - このディレクトリを公開ドキュメントサイトのソースとします。
 

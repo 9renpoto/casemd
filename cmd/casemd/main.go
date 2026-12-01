@@ -38,6 +38,7 @@ func run(args []string, stdout, stderr io.Writer) error {
 	validator := app.NewMarkdownValidator(parserAdapter)
 	csvConverter := app.NewMarkdownToCSV(parserAdapter)
 	spreadsheetConverter := app.NewMarkdownToSpreadsheet(parserAdapter)
+	prCommentGenerator := app.NewPRCommentGenerator(parserAdapter)
 	var googleConverter cli.GoogleSpreadsheetCreator
 
 	if token := os.Getenv("GOOGLE_SHEETS_ACCESS_TOKEN"); token != "" {
@@ -62,6 +63,6 @@ func run(args []string, stdout, stderr io.Writer) error {
 		return server.Listen(addr)
 	}
 
-	tool := cli.New(stdout, stderr, validator, csvConverter, spreadsheetConverter, googleConverter)
+	tool := cli.New(stdout, stderr, validator, csvConverter, spreadsheetConverter, googleConverter, prCommentGenerator)
 	return tool.Run(args)
 }

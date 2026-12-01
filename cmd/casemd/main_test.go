@@ -2,7 +2,13 @@ package main
 
 import (
 	"bytes"
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"strings"
 	"testing"
+
+	"github.com/9renpoto/casemd/internal/app"
 )
 
 func TestRunPrintsVersion(t *testing.T) {
@@ -27,5 +33,33 @@ func TestRunPrintsVersion(t *testing.T) {
 				t.Errorf("stderr = %q, want empty", got)
 			}
 		})
+	}
+}
+
+func TestRunPRComment(t *testing.T) {
+	dir := t.TempDir()
+	inputPath := filepath.Join(dir, "notes.md")
+	content := "## Setup\n### Env\n#### Dependencies\n1. Install\n* [ ] Installed\n"
+	if err := os.WriteFile(inputPath, []byte(content), 0o644); err != nil {
+		t.Fatalf("write input: %v", err)
+	}
+
+	var stdout, stderr bytes.Buffer
+	if err := run([]string{"pr-comment", "--input", inputPath, "--json"}, &stdout, &stderr); err != nil {
+		t.Fatalf("run(pr-comment) error: %v", err)
+	}
+	if stderr.Len() != 0 {
+		t.Fatalf("unexpected stderr: %q", stderr.String())
+	}
+
+	var decoded app.PRCommentResult
+	if err := json.Unmarshal(stdout.Bytes(), &decoded); err != nil {
+		t.Fatalf("unmarshal json: %v", err)
+	}
+	if !decoded.HasDiff || decoded.CaseCount != 1 || decoded.CheckpointCount != 1 {
+		t.Fatalf("unexpected result: %+v", decoded)
+	}
+	if !strings.Contains(decoded.Body, "- [ ] Installed") {
+		t.Fatalf("body missing checkpoint: %q", decoded.Body)
 	}
 }

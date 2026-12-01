@@ -66,7 +66,7 @@ func TestToolRunCreatesGoogleSpreadsheet(t *testing.T) {
 	var stderr bytes.Buffer
 	creator := &mockGoogleSpreadsheetCreator{id: "sheet-id"}
 
-	tool := New(&stdout, &stderr, &mockValidator{}, nil, nil, creator)
+	tool := New(&stdout, &stderr, &mockValidator{}, nil, nil, creator, nil)
 	if err := tool.Run([]string{"--input", inputPath, "--google-spreadsheet-title", "Casemd Export"}); err != nil {
 		t.Fatalf("Run() returned an unexpected error: %v", err)
 	}
@@ -91,7 +91,7 @@ func TestToolRunRequiresGoogleConverter(t *testing.T) {
 
 	var stdout bytes.Buffer
 	var stderr bytes.Buffer
-	tool := New(&stdout, &stderr, &mockValidator{}, nil, nil, nil)
+	tool := New(&stdout, &stderr, &mockValidator{}, nil, nil, nil, nil)
 
 	err := tool.Run([]string{"--input", inputPath, "--google-spreadsheet-title", "Casemd Export"})
 	if !errors.Is(err, errMissingGoogleConverter) {
@@ -107,7 +107,7 @@ func TestToolRunValidateMultipleInputs(t *testing.T) {
 	var stdout bytes.Buffer
 	var stderr bytes.Buffer
 	validator := app.NewMarkdownValidator(coreParserAdapter{})
-	tool := New(&stdout, &stderr, validator, nil, nil, nil)
+	tool := New(&stdout, &stderr, validator, nil, nil, nil, nil)
 
 	if err := tool.Run([]string{"validate", "--input", firstPath, "--input", secondPath}); err != nil {
 		t.Fatalf("Run() returned an unexpected error: %v", err)
@@ -127,7 +127,7 @@ func TestToolRunValidateReportsActionableDiagnostics(t *testing.T) {
 	var stdout bytes.Buffer
 	var stderr bytes.Buffer
 	validator := app.NewMarkdownValidator(coreParserAdapter{})
-	tool := New(&stdout, &stderr, validator, nil, nil, nil)
+	tool := New(&stdout, &stderr, validator, nil, nil, nil, nil)
 
 	err := tool.Run([]string{"validate", "--input", inputPath})
 	var validationErr *app.ValidationError
@@ -164,7 +164,7 @@ func TestToolRunRejectsInvalidInputBeforeCreatingAnyOutput(t *testing.T) {
 	csvConverter := &mockConverter{}
 	spreadsheetConverter := &mockConverter{}
 	googleCreator := &mockGoogleSpreadsheetCreator{id: "should-not-exist"}
-	tool := New(&stdout, &stderr, validator, csvConverter, spreadsheetConverter, googleCreator)
+	tool := New(&stdout, &stderr, validator, csvConverter, spreadsheetConverter, googleCreator, nil)
 
 	err := tool.Run([]string{
 		"--input", validPath,
@@ -193,7 +193,7 @@ func TestToolRunRejectsInvalidInputBeforeCreatingAnyOutput(t *testing.T) {
 func TestToolRunValidateHelp(t *testing.T) {
 	var stdout bytes.Buffer
 	var stderr bytes.Buffer
-	tool := New(&stdout, &stderr, nil, nil, nil, nil)
+	tool := New(&stdout, &stderr, nil, nil, nil, nil, nil)
 
 	if err := tool.Run([]string{"validate", "--help"}); err != nil {
 		t.Fatalf("Run() returned an unexpected error: %v", err)
