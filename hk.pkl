@@ -3,7 +3,4 @@ import "package://github.com/jdx/hk/releases/download/v2.7.1/hk@2.7.1#/Builtins.
 
 steps {
     ["go-fmt"] = Builtins.go_fmt
-    ["go-test"] {
-        check = "go test ./..."
-    }
 }

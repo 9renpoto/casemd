@@ -9,8 +9,8 @@ Durable project documentation (ADRs, glossary, guides, and references) lives und
 ## Build, Test, and Development Commands
 Prepare Go 1.27.3 or later using the toolchain manager or package distribution appropriate for the development environment.
 The `go` directive in `go.mod` is the minimum supported toolchain; the Go command automatically selects a newer toolchain when needed.
-Run `hk install` once after cloning (or `hk install --global`), then `hk check --all` or `hk run pre-commit` to execute the repository's `hk` checks defined in `hk.pkl` (`go-fmt` and `go-test`).
-Use `go build ./cmd/casemd` to verify the CLI compiles, `go test ./... -cover` for local feedback, `go vet ./...` for static analysis, `go mod tidy` to keep module files clean, `typos` to validate documentation spelling, and `gitleaks` to check for secrets.
+Run `hk install` once after cloning (or `hk install --global`) so the `hk` commit hook runs the repository check defined in `hk.pkl` (`go-fmt`).
+Run tests and other checks manually during development: use `go build ./cmd/casemd` to verify the CLI compiles, `go test ./... -cover` for local feedback, `go vet ./...` for static analysis, `go mod tidy` to keep module files clean, `typos` to validate documentation spelling, and `gitleaks` to check for secrets.
 CI measures code metrics and reports coverage using `octocov`, and validates GitHub Actions workflows with `actionlint` and `zizmor`.
 
 ## Coding Style & Naming Conventions
@@ -30,7 +30,7 @@ Document intentional gaps in pull request descriptions.
 Write imperative, present-tense commit subjects under 72 characters (e.g., `Add heading parser`).
 Squash micro-fixes before review and keep unrelated changes out of the same pull request.
 Each pull request should describe the motivation, outline architectural impacts, and link tracking issues.
-Attach terminal output or screenshots when behavior changes, and confirm `hk check --all` (or `hk run pre-commit`) succeeds locally to avoid CI churn.
+Attach terminal output or screenshots when behavior changes, run `go test ./...` locally, and ensure the `hk` commit hook passes to avoid CI churn.
 
 ## Security & Configuration Tips
 Do not commit credentials; keep `gitleaks` checks passing locally and in CI.
@@ -49,8 +49,8 @@ Keep GitHub Actions toolchains at or above that minimum as well.
 ## ビルド・テスト・開発コマンド
 開発環境に適したツールチェーン管理ツールまたはパッケージ配布物を使い、Go 1.27.3 以上を準備する。
 `go.mod` の `go` ディレクティブはサポート対象の最小ツールチェーンであり、必要な場合は Go コマンドが新しいツールチェーンを自動選択する。
-クローン後に一度 `hk install`（または `hk install --global`）を実行し、以降は `hk check --all` または `hk run pre-commit` で `hk.pkl` に定義されたリポジトリチェック（`go-fmt`、`go-test`）を実行する。
-ローカル確認には CLI のビルド検証に `go build ./cmd/casemd`、テストに `go test ./... -cover`、静的解析に `go vet ./...`、モジュール整合性の確認に `go mod tidy`、ドキュメントのスペルチェックに `typos`、シークレット検出に `gitleaks` を使用する。
+クローン後に一度 `hk install`（または `hk install --global`）を実行し、`hk.pkl` に定義されたリポジトリチェック（`go-fmt`）を `hk` のコミットフックに任せる。
+テストやその他の確認は手動で実行する。CLI のビルド検証に `go build ./cmd/casemd`、テストに `go test ./... -cover`、静的解析に `go vet ./...`、モジュール整合性の確認に `go mod tidy`、ドキュメントのスペルチェックに `typos`、シークレット検出に `gitleaks` を使用する。
 CI では `octocov` によるメトリクス計測・カバレッジ報告に加え、`actionlint` と `zizmor` による GitHub Actions ワークフロー検証を実行する。
 
 ## コーディングスタイルと命名規約
@@ -70,7 +70,7 @@ ADR の命名（`NNNN-decision-title.md`）および決定履歴の運用は `do
 コミットの件名は命令形・現在時制で 72 文字以内にする（例: `Add heading parser`）。
 細かい修正コミットはレビュー前に整理し、無関係な変更を同じプルリクエストに混ぜない。
 各プルリクエストでは動機、アーキテクチャへの影響を説明し、関連する Issue をリンクする。
-挙動が変わる場合はターミナル出力やスクリーンショットを添付し、CI のやり直しを防ぐためローカルで `hk check --all`（または `hk run pre-commit`）が成功することを確認する。
+挙動が変わる場合はターミナル出力やスクリーンショットを添付し、CI のやり直しを防ぐためローカルで `go test ./...` を実行して `hk` コミットフックが通ることを確認する。
 
 ## セキュリティと設定の注意点
 認証情報をコミットしない。ローカルと CI の双方で `gitleaks` チェックを通過させる。
