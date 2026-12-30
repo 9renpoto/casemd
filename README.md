@@ -377,11 +377,10 @@ Push a version tag such as `v0.1.0` to publish `latest` and `v0.1.0`.
 
 ## Development
 
-Install the Git hooks and run the repository checks:
+Install the Git commit hooks with [`hk`](https://hk.jdx.dev/):
 
 ```sh
-lefthook install
-lefthook run pre-commit
+hk install
 ```
 
 Run focused checks during development:
@@ -399,7 +398,7 @@ Application orchestration lives in `internal/app`, domain parsing lives in `inte
 ## Contributing
 
 Bug reports and pull requests are welcome.
-Please keep changes focused, add or update tests for behavior changes, run `lefthook run pre-commit`, and describe architectural impact in the pull request.
+Please keep changes focused, add or update tests for behavior changes, run `go test ./...` locally, ensure the `hk` commit hook passes, and describe architectural impact in the pull request.
 
 ## Security
 
@@ -428,17 +427,16 @@ The Markdown inspection-sheet format is inspired by [`ryuta46/eval-spec-maker`](
 
 ## 開発
 
-Git フックをインストールして、リポジトリのチェックを実行します。
+[`hk`](https://hk.jdx.dev/) で Git のコミットフックをインストールします。
 
 ```sh
-lefthook install
-lefthook run pre-commit
+hk install
 ```
 
 ## コントリビューション
 
 バグ報告とプルリクエストを歓迎します。
-変更は小さく保ち、動作を変更する場合はテストを追加または更新し、`lefthook run pre-commit` を実行してください。
+変更は小さく保ち、動作を変更する場合はテストを追加または更新し、ローカルで `go test ./...` を実行して `hk` コミットフックが通ることを確認してください。
 
 ## セキュリティ
 
