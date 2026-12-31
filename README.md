@@ -4,6 +4,7 @@
 [![Coverage](https://9renpoto.github.io/casemd/badges/coverage.svg)](https://github.com/9renpoto/casemd/actions/workflows/ci.yml)
 
 Convert structured Markdown inspection checklists into CSV files, Excel workbooks, and Google Spreadsheets.
+The Japanese reading of casemd is **ケースエムディー**.
 
 The Markdown files are the source of truth for inspection cases.
 Each output is a generated artifact that can be shared with a testing or operations team.
