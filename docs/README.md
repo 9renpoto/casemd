@@ -5,6 +5,7 @@ This directory contains the project's durable design decisions and shared termin
 ## Structure
 
 - [`adr/`](adr/) contains Architecture Decision Records.
+- [`research/`](research/) contains empirical research notes (`YYYY-MM-DD-<slug>.md`) citing `PRINCIPLES.md` and `GOALS.md` IDs.
 - [`glossary.md`](glossary.md) defines terms used across the product and its documentation.
 - [`guides/`](guides/) contains task-focused documentation for people using casemd.
 - [`reference/input-format.md`](reference/input-format.md) describes the accepted Markdown notation and text handling.
@@ -28,6 +29,7 @@ When a decision changes, update the ADR status and add a new ADR for a material 
 ## 構成
 
 - [`adr/`](adr/) にArchitecture Decision Recordを置きます。
+- [`research/`](research/) に `PRINCIPLES.md` と `GOALS.md` の ID を引用する検証ノート（`YYYY-MM-DD-<slug>.md`）を置きます。
 - [`glossary.md`](glossary.md) にプロダクトと文書で使う用語を定義します。
 - [`guides/`](guides/) に casemd を使う人向けのタスク中心の文書を置きます。
 - [`reference/input-format.md`](reference/input-format.md) に Markdown の記法と文字列の扱いを記載します。
