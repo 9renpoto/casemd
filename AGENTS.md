@@ -3,14 +3,21 @@
 ## Project Structure & Module Organization
 Runtime code lives under `cmd/casemd/` for the CLI entrypoint, `internal/app/` for use-case orchestration, `internal/core/` for domain rules (e.g., `domain` and `parser`), and `internal/interfaces/` for adapters (`cli`, `web`, and `googleapi`).
 Add new adapters under `internal/interfaces/<name>`, avoid cross-layer imports from inner to outer layers, and keep `cmd/casemd/`, `internal/core/`, and `internal/app/` free of direct `git` and GitHub API dependencies.
-Shared test fixtures live in the root `testdata/` directory (package-local `testdata/` directories may also be added alongside packages when appropriate), and dogfooding scenarios live under `scenarios/`.
-Durable project documentation (ADRs, glossary, guides, and references) lives under `docs/`, the published documentation site lives under `website/`, and top-level entry and policy files (`README.md`, `AGENTS.md`, `SECURITY.md`, `CHANGELOG.md`) remain in the repository root.
+Shared test fixtures live in the root `testdata/` directory (package-local `testdata/` directories may also be added alongside packages when appropriate), dogfooding scenarios live under `scenarios/`, and agent skills live under `skills/`.
+Durable project documentation (ADRs, research notes, glossary, guides, and references) lives under `docs/`, the published documentation site lives under `website/`, and top-level entry and policy files (`README.md`, `AGENTS.md`, `PRINCIPLES.md`, `GOALS.md`, `SECURITY.md`, `CHANGELOG.md`) remain in the repository root.
+
+## Design Principles, Goals, and Research
+Consult [`PRINCIPLES.md`](PRINCIPLES.md) before proposing options on architectural or product tradeoffs; link to it rather than copying rules elsewhere.
+Measure outcomes and guardrails against [`GOALS.md`](GOALS.md) when planning or validating changes.
+Review accepted decisions in [`docs/adr/`](docs/adr/) and record empirical evaluations with a single verdict (`adopt`, `adapt`, `reject`, or `ask`) citing `P<n>`/`G<n>` IDs in [`docs/research/`](docs/research/).
+Changes to `PRINCIPLES.md` or project-level goals in `GOALS.md` require explicit human approval.
 
 ## Build, Test, and Development Commands
 Prepare Go 1.27.3 or later using the toolchain manager or package distribution appropriate for the development environment.
 The `go` directive in `go.mod` is the minimum supported toolchain; the Go command automatically selects a newer toolchain when needed.
 Run `hk install` once after cloning (or `hk install --global`) so the `hk` commit hook runs the repository check defined in `hk.pkl` (`go-fmt`).
 Run tests and other checks manually during development: use `go build ./cmd/casemd` to verify the CLI compiles, `go test ./... -cover` for local feedback, `go vet ./...` for static analysis, `go mod tidy` to keep module files clean, `typos` to validate documentation spelling, and `gitleaks` to check for secrets.
+When editing GitHub Actions workflows, run `actionlint` and `zizmor .github/workflows` locally; when changing `docs/` or `website/`, verify the documentation site builds with `hugo --source website --gc --minify` (deployed via `.github/workflows/hugo.yml`).
 CI measures code metrics and reports coverage using `octocov`, and validates GitHub Actions workflows with `actionlint` and `zizmor`.
 
 ## Coding Style & Naming Conventions
@@ -18,7 +25,7 @@ Always format Go code with `gofmt`; the pre-commit hook rewrites staged `.go` fi
 Keep packages small and focused, and favor dependency injection to protect clean-architecture boundaries.
 Use idiomatic lowercase Go package names without underscores (e.g., `parser`, `googleapi`) and PascalCase for exported types, while CLI flags remain kebab-case (e.g., `--input`).
 Use American English spelling in English Markdown files to satisfy the `typos` spell check.
-Follow `docs/README.md` for ADR naming (`NNNN-decision-title.md`) and decision history management.
+Follow `docs/README.md` for ADR naming (`NNNN-decision-title.md`), research note naming (`docs/research/YYYY-MM-DD-<slug>.md`), and decision history management.
 
 ## Testing Guidelines
 Co-locate tests with their packages (e.g., `internal/core/parser/parser_test.go`).
@@ -34,6 +41,7 @@ Attach terminal output or screenshots when behavior changes, run `go test ./...`
 
 ## Security & Configuration Tips
 Do not commit credentials; keep `gitleaks` checks passing locally and in CI.
+For GitHub Actions workflows, keep `actionlint` and `zizmor` clean, pin actions by full commit SHA, use least-privilege `permissions` with `persist-credentials: false`, and do not use `pull_request_target`.
 If a devcontainer is added, keep its Go toolchain at or above the minimum in `go.mod`.
 Keep GitHub Actions toolchains at or above that minimum as well.
 
@@ -43,14 +51,21 @@ Keep GitHub Actions toolchains at or above that minimum as well.
 ## プロジェクト構成とモジュール配置
 実行時コードは CLI エントリポイントの `cmd/casemd/`、ユースケース調整の `internal/app/`、ドメインルール（`domain`・`parser` など）の `internal/core/`、およびアダプタ（`cli`・`web`・`googleapi`）の `internal/interfaces/` に配置する。
 新しいアダプタは `internal/interfaces/<name>` 配下へ追加し、内側の層から外側の層へのインポートを避け、`cmd/casemd/`・`internal/core/`・`internal/app/` に `git` や GitHub API への直接依存を持たせない。
-共有のテストフィクスチャはリポジトリ直下の `testdata/` に置き（必要に応じてパッケージ配下の `testdata/` も利用できる）、ドッグフーディング用のシナリオは `scenarios/` に配置する。
-永続的なプロジェクトドキュメント（ADR・用語集・ガイド・リファレンス）は `docs/`、公開ドキュメントサイトは `website/` に置き、トップレベルの入口およびポリシー文書（`README.md`、`AGENTS.md`、`SECURITY.md`、`CHANGELOG.md`）をリポジトリ直下に配置する。
+共有のテストフィクスチャはリポジトリ直下の `testdata/` に置き（必要に応じてパッケージ配下の `testdata/` も利用できる）、ドッグフーディング用のシナリオは `scenarios/`、エージェントスキルは `skills/` に配置する。
+永続的なプロジェクトドキュメント（ADR・検証ノート・用語集・ガイド・リファレンス）は `docs/`、公開ドキュメントサイトは `website/` に置き、トップレベルの入口およびポリシー文書（`README.md`、`AGENTS.md`、`PRINCIPLES.md`、`GOALS.md`、`SECURITY.md`、`CHANGELOG.md`）をリポジトリ直下に配置する。
+
+## 設計原則・目標・検証ノート
+設計やプロダクト上のトレードオフで選択肢を提案する前に [`PRINCIPLES.md`](PRINCIPLES.md) を参照し、ルールを他所へ複製せずリンクで参照する。
+変更の計画や検証では [`GOALS.md`](GOALS.md) の指標とガードレールで成果を判断する。
+採択済みの決定は [`docs/adr/`](docs/adr/) を確認し、実証評価は `P<n>` / `G<n>` の ID を引用した単一の verdict（`adopt`、`adapt`、`reject`、`ask`）とともに [`docs/research/`](docs/research/) に記録する。
+`PRINCIPLES.md` および `GOALS.md` のプロジェクトレベル目標の変更には人間の明示的な承認が必要である。
 
 ## ビルド・テスト・開発コマンド
 開発環境に適したツールチェーン管理ツールまたはパッケージ配布物を使い、Go 1.27.3 以上を準備する。
 `go.mod` の `go` ディレクティブはサポート対象の最小ツールチェーンであり、必要な場合は Go コマンドが新しいツールチェーンを自動選択する。
 クローン後に一度 `hk install`（または `hk install --global`）を実行し、`hk.pkl` に定義されたリポジトリチェック（`go-fmt`）を `hk` のコミットフックに任せる。
 テストやその他の確認は手動で実行する。CLI のビルド検証に `go build ./cmd/casemd`、テストに `go test ./... -cover`、静的解析に `go vet ./...`、モジュール整合性の確認に `go mod tidy`、ドキュメントのスペルチェックに `typos`、シークレット検出に `gitleaks` を使用する。
+GitHub Actions ワークフローを変更する場合はローカルで `actionlint` と `zizmor .github/workflows` を実行し、`docs/` や `website/` を変更する場合は `hugo --source website --gc --minify` でドキュメントサイトのビルドを確認する（`.github/workflows/hugo.yml` でデプロイされる）。
 CI では `octocov` によるメトリクス計測・カバレッジ報告に加え、`actionlint` と `zizmor` による GitHub Actions ワークフロー検証を実行する。
 
 ## コーディングスタイルと命名規約
@@ -58,7 +73,7 @@ Go コードは常に `gofmt` で整形する（プリコミットフックが�
 パッケージは小さく責務を絞り、クリーンアーキテクチャの境界を保つために依存性注入を優先する。
 Go パッケージ名はアンダースコアなしの慣例的な小文字（例: `parser`、`googleapi`）、エクスポートされる型は PascalCase、CLI フラグは kebab-case（例: `--input`）を使用する。
 英語の Markdown ファイルでは、`typos` スペルチェックを満たすためアメリカ英語の綴りを使用する。
-ADR の命名（`NNNN-decision-title.md`）および決定履歴の運用は `docs/README.md` に従う。
+ADR の命名（`NNNN-decision-title.md`）、検証ノートの命名（`docs/research/YYYY-MM-DD-<slug>.md`）、および決定履歴の運用は `docs/README.md` に従う。
 
 ## テスト指針
 テストは対象パッケージと同じ場所に配置する（例: `internal/core/parser/parser_test.go`）。
@@ -74,6 +89,7 @@ ADR の命名（`NNNN-decision-title.md`）および決定履歴の運用は `do
 
 ## セキュリティと設定の注意点
 認証情報をコミットしない。ローカルと CI の双方で `gitleaks` チェックを通過させる。
+GitHub Actions ワークフローでは `actionlint` と `zizmor` を通過させ、アクションを完全なコミット SHA でピン留めし、`persist-credentials: false` と最小権限の `permissions` を使用し、`pull_request_target` を使用しない。
 devcontainer を追加する場合は、その Go ツールチェーンを `go.mod` の最小バージョン以上に保つ。
 GitHub Actions のツールチェーンも同様に最小バージョン以上に保つ。
 
